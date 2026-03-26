@@ -203,7 +203,7 @@ MIT License
 **Nurbek Soliyev**
 
 * GitHub: https://github.com/SoliyevNurbek
-* Telegram: @your_username
+* Telegram: @SoliyevNurbek
 
 ---
 
