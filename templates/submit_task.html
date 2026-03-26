@@ -1,0 +1,33 @@
+{% extends 'app_base.html' %}
+{% block title %}Mustaqil ish topshirish{% endblock %}
+{% block content %}
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Mustaqil ish topshirish</h2>
+            <p>{{ task.title }} bo'yicha fayl va izoh yuboring. Deadline: {{ task.deadline }}</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <form method="post" enctype="multipart/form-data" class="stack-form">
+            <label>Izoh</label>
+            <input type="text" name="note" value="{{ submission.note if submission else '' }}" placeholder="Topshiriq haqida qisqa izoh">
+
+            <label>Fayl</label>
+            <input type="file" name="submission_file" {% if not submission %}required{% endif %}>
+
+            {% if submission and submission.file_path %}
+            <div class="hint">
+                Avval yuklangan fayl:
+                <a href="{{ url_for('uploaded_file', filename=submission.file_path) }}" class="table-link">{{ submission.file_name }}</a>
+            </div>
+            {% endif %}
+
+            <button class="btn" type="submit">Topshiriqni yuborish</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

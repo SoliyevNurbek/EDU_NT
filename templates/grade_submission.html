@@ -1,0 +1,37 @@
+{% extends 'app_base.html' %}
+{% block title %}Mustaqil ishni baholash{% endblock %}
+{% block content %}
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Mustaqil ishni baholash</h2>
+            <p>{{ submission.student.user.full_name }} tomonidan yuborilgan ishni baholang.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <div class="hint">
+            Topshiriq: <strong>{{ submission.task.title }}</strong><br>
+            Maksimal ball: <strong>{{ submission.task.max_score }}</strong><br>
+            Fayl:
+            {% if submission.file_path %}
+            <a href="{{ url_for('uploaded_file', filename=submission.file_path) }}" class="table-link">{{ submission.file_name }}</a>
+            {% else %}
+            yuklanmagan
+            {% endif %}
+        </div>
+
+        <form method="post" class="stack-form">
+            <label>Baho</label>
+            <input type="number" name="score" min="0" max="{{ submission.task.max_score }}" value="{{ submission.score if submission.score is not none else '' }}" required>
+
+            <label>Izoh</label>
+            <input type="text" name="feedback" value="{{ submission.feedback or '' }}" placeholder="Qisqa izoh yoki tavsiya">
+
+            <button class="btn" type="submit">Bahoni saqlash</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

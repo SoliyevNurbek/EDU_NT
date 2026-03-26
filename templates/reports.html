@@ -1,12 +1,35 @@
-{% extends 'base.html' %}
+{% extends 'app_base.html' %}
 {% block title %}Hisobotlar{% endblock %}
 {% block content %}
-<h2>Qisqa hisobot</h2>
-<div class="grid stats">
-    <div class="card"><h3>{{ students }}</h3><p>Talabalar soni</p></div>
-    <div class="card"><h3>{{ teachers }}</h3><p>O'qituvchilar soni</p></div>
-    <div class="card"><h3>{{ avg_grade }}</h3><p>O'rtacha baho</p></div>
-    <div class="card"><h3>{{ attendance_total }}</h3><p>Davomat yozuvlari</p></div>
-    <div class="card"><h3>{{ missed }}</h3><p>Kelmaganlar</p></div>
+
+<div class="page-header">
+    <div>
+        <h2>Tizim hisoboti</h2>
+        <p>Umumiy statistika va tahlil</p>
+    </div>
 </div>
+
+<div class="grid stats">
+    <div class="card">
+        <h3>{{ students }}</h3>
+        <p>Talabalar soni</p>
+    </div>
+    <div class="card">
+        <h3>{{ teachers }}</h3>
+        <p>O'qituvchilar soni</p>
+    </div>
+    <div class="card">
+        <h3>{{ avg_grade }}</h3>
+        <p>O'rtacha baho</p>
+    </div>
+    <div class="card">
+        <h3>{{ attendance_total }}</h3>
+        <p>Davomat yozuvlari</p>
+    </div>
+    <div class="card">
+        <h3>{{ missed }}</h3>
+        <p>Kelmaganlar</p>
+    </div>
+</div>
+
 {% endblock %}

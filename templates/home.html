@@ -1,22 +1,38 @@
-{% extends 'base.html' %}
+{% extends 'public_base.html' %}
 {% block title %}EduMVP | Bosh sahifa{% endblock %}
 {% block content %}
+
 <section class="hero">
-    <div>
-        <h1>O'quv jarayonini boshqarish axborot tizimi MVP</h1>
-        <p>Talaba, o'qituvchi va administrator uchun yagona platforma. Baho, davomat, jadval va hisobotlar bir joyda.</p>
+    <h1>O'quv jarayonini boshqarish tizimi</h1>
+    <p>Talaba, o'qituvchi va administrator uchun yagona platforma. Baho, davomat, jadval va hisobotlar bir joyda.</p>
+    <div class="hero-actions">
         <a class="btn" href="{{ url_for('login') }}">Tizimga kirish</a>
+        <a class="btn btn-secondary" href="{{ url_for('register') }}">Ro'yxatdan o'tish</a>
     </div>
 </section>
-<section class="grid stats">
-    <div class="card"><h3>{{ stats.students }}</h3><p>Talabalar</p></div>
-    <div class="card"><h3>{{ stats.teachers }}</h3><p>O'qituvchilar</p></div>
-    <div class="card"><h3>{{ stats.subjects }}</h3><p>Fanlar</p></div>
-    <div class="card"><h3>{{ stats.groups }}</h3><p>Guruhlar</p></div>
-</section>
-<section class="card">
-    <h2>MVP ichidagi modullar</h2>
-    <ul>
+
+<div class="grid stats">
+    <div class="card">
+        <h3>{{ stats.students }}</h3>
+        <p>Talabalar</p>
+    </div>
+    <div class="card">
+        <h3>{{ stats.teachers }}</h3>
+        <p>O'qituvchilar</p>
+    </div>
+    <div class="card">
+        <h3>{{ stats.subjects }}</h3>
+        <p>Fanlar</p>
+    </div>
+    <div class="card">
+        <h3>{{ stats.groups }}</h3>
+        <p>Guruhlar</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Tizim modullari</h2>
+    <ul class="module-list">
         <li>Autentifikatsiya va rollar</li>
         <li>Talaba kabineti</li>
         <li>O'qituvchi paneli</li>
@@ -24,5 +40,6 @@
         <li>Baho va davomat boshqaruvi</li>
         <li>Jadval va hisobotlar</li>
     </ul>
-</section>
+</div>
+
 {% endblock %}

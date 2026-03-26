@@ -1,0 +1,47 @@
+{% extends 'app_base.html' %}
+{% block title %}Profil{% endblock %}
+{% block content_title %}Shaxsiy profil{% endblock %}
+{% block content %}
+
+<section class="profile-layout">
+    <div class="portal-panel profile-summary-panel">
+        <div class="profile-summary-head">
+            <span class="profile-avatar profile-avatar-large">{{ profile_user.full_name[:1]|upper }}</span>
+            <div>
+                <span class="eyebrow">Personal Profile</span>
+                <h2>{{ profile_user.full_name }}</h2>
+                <p>{{ profile_user.email }}</p>
+            </div>
+        </div>
+
+        <div class="profile-meta-list">
+            {% for label, value in profile_meta %}
+            <div class="profile-meta-item">
+                <span>{{ label }}</span>
+                <strong>{{ value }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="portal-panel">
+        <div class="section-title">Profilni tahrirlash</div>
+        <form method="post" class="stack-form">
+            <label>F.I.Sh</label>
+            <input type="text" name="full_name" value="{{ profile_user.full_name }}" required>
+
+            <label>Email</label>
+            <input type="email" name="email" value="{{ profile_user.email }}" required>
+
+            <label>Yangi parol</label>
+            <input type="password" name="password" placeholder="Parolni almashtirish ixtiyoriy">
+
+            <label>Parolni tasdiqlang</label>
+            <input type="password" name="confirm_password" placeholder="Yangi parolni qayta kiriting">
+
+            <button class="btn" type="submit">Saqlash</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

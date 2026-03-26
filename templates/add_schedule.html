@@ -1,0 +1,57 @@
+{% extends 'app_base.html' %}
+{% block title %}Dars jadvalini qo'shish{% endblock %}
+{% block content %}
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Dars jadvalini qo'shish</h2>
+            <p>Admin yangi dars yozuvini guruh, fan va o'qituvchiga bog'lab kiritadi.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <form method="post" class="stack-form">
+            <label>Guruh</label>
+            <select name="group_id" required>
+                {% for group in groups %}
+                <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Fan</label>
+            <select name="subject_id" required>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>O'qituvchi</label>
+            <select name="teacher_id" required>
+                {% for teacher in teachers %}
+                <option value="{{ teacher.id }}">{{ teacher.user.full_name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Hafta kuni</label>
+            <select name="day_of_week" required>
+                <option value="Dushanba">Dushanba</option>
+                <option value="Seshanba">Seshanba</option>
+                <option value="Chorshanba">Chorshanba</option>
+                <option value="Payshanba">Payshanba</option>
+                <option value="Juma">Juma</option>
+                <option value="Shanba">Shanba</option>
+            </select>
+
+            <label>Vaqt</label>
+            <input type="time" name="lesson_time" required>
+
+            <label>Xona</label>
+            <input type="text" name="room" placeholder="A-205" required>
+
+            <button class="btn" type="submit">Jadvalni saqlash</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

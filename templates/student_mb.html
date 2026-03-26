@@ -1,0 +1,38 @@
+{% extends 'app_base.html' %}
+{% block title %}MB foizlari{% endblock %}
+{% block content_title %}MB foizlari{% endblock %}
+{% block content %}
+<div class="portal-panel">
+    <div class="section-title">MB foizlari nazorati</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Fan</th><th>Jami dars</th><th>Qoldirilgan</th><th>MB foizi</th><th>Holat</th></tr>
+            </thead>
+            <tbody>
+            {% for row in mb_rows %}
+            <tr class="{% if row.is_risk %}row-overdue{% endif %}">
+                <td>{{ row.subject_name }}</td>
+                <td class="cell-muted">{{ row.total }}</td>
+                <td class="cell-muted">{{ row.missed }}</td>
+                <td>
+                    {% if row.is_risk %}
+                    <span class="badge badge-red">{{ row.percentage }}%</span>
+                    {% else %}
+                    <span class="badge badge-green">{{ row.percentage }}%</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if row.is_risk %}
+                    <span class="badge badge-red">25% dan oshgan</span>
+                    {% else %}
+                    <span class="badge badge-green">Me'yorida</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

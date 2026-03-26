@@ -1,0 +1,75 @@
+{% extends 'auth_base.html' %}
+{% block title %}Ro'yxatdan o'tish | EduMVP{% endblock %}
+{% block content %}
+
+<section class="auth-shell auth-shell-compact auth-shell-register">
+    <div class="auth-panel auth-panel-form">
+        <div class="form-head">
+            <span class="eyebrow">Ro'yxatdan o'tish</span>
+            <h2>Talaba akkaunti yaratish</h2>
+            <p>Majburiy maydonlarni to'ldiring.</p>
+        </div>
+
+        <form method="post" class="stack-form">
+            <div class="form-grid">
+                <div>
+                    <label>F.I.Sh</label>
+                    <input type="text" name="full_name" placeholder="To'liq ism sharif" required>
+                </div>
+                <div>
+                    <label>Login</label>
+                    <input type="text" name="username" placeholder="foydalanuvchi_nomi" required>
+                </div>
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="email@example.com" required>
+                </div>
+                <div>
+                    <label>Guruh</label>
+                    <select name="group_id" required>
+                        {% for g in groups %}
+                        <option value="{{ g.id }}">{{ g.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label>Parol</label>
+                    <input type="password" name="password" placeholder="Kamida 1 ta kuchli parol" required>
+                </div>
+                <div>
+                    <label>Parolni tasdiqlang</label>
+                    <input type="password" name="confirm_password" placeholder="Parolni qayta kiriting" required>
+                </div>
+                <div>
+                    <label>Qabul yili</label>
+                    <input type="number" name="enrollment_year" value="{{ current_year }}" min="2020" max="2100" required>
+                </div>
+                <div>
+                    <label>Ta'lim shakli</label>
+                    <select name="education_form" required>
+                        <option value="kunduzgi">Kunduzgi</option>
+                        <option value="sirtqi">Sirtqi</option>
+                        <option value="kechki">Kechki</option>
+                    </select>
+                </div>
+                <div class="form-grid-span">
+                    <label>Ta'lim tili</label>
+                    <select name="education_language" required>
+                        <option value="o'zbek">O'zbek</option>
+                        <option value="rus">Rus</option>
+                        <option value="ingliz">Ingliz</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn" type="submit">Ro'yxatdan o'tish</button>
+        </form>
+
+        <div class="form-switch">
+            <span>Akkauntingiz bormi?</span>
+            <a href="{{ url_for('login') }}">Tizimga kiring</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

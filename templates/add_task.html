@@ -1,0 +1,46 @@
+{% extends 'app_base.html' %}
+{% block title %}Mustaqil ish qo'shish{% endblock %}
+{% block content %}
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Mustaqil ish yaratish</h2>
+            <p>Deadline va maksimal ball bilan yangi topshiriq qo'shing.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <form method="post" class="stack-form">
+            <label>Topshiriq nomi</label>
+            <input type="text" name="title" placeholder="1-mustaqil ish" required>
+
+            <label>Fan</label>
+            <select name="subject_id" required>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Guruh</label>
+            <select name="group_id" required>
+                {% for group in groups %}
+                <option value="{{ group.id }}">{{ group.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Deadline</label>
+            <input type="date" name="deadline" required>
+
+            <label>Maksimal ball</label>
+            <input type="number" name="max_score" value="100" min="1" max="100" required>
+
+            <label>Izoh</label>
+            <input type="text" name="description" placeholder="Topshiriq bo'yicha qisqa ko'rsatma">
+
+            <button class="btn" type="submit">Topshiriqni saqlash</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

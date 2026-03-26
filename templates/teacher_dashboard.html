@@ -1,19 +1,43 @@
-{% extends 'base.html' %}
+{% extends 'app_base.html' %}
 {% block title %}O'qituvchi paneli{% endblock %}
+{% block content_title %}O'qituvchi kabineti{% endblock %}
 {% block content %}
-<h2>O'qituvchi paneli</h2>
-<div class="grid">
-    <div class="card"><h3>{{ teacher.user.full_name }}</h3><p>{{ teacher.position }}</p></div>
-    <div class="card"><h3>{{ schedules|length }}</h3><p>Biriktirilgan darslar</p></div>
-    <div class="card"><h3>{{ grades|length }}</h3><p>Kiritilgan baholar</p></div>
+
+<section class="portal-hero">
+    <div>
+        <span class="eyebrow">Teaching Workspace</span>
+        <h1>O'qituvchi dashboard</h1>
+        <p>Faqat asosiy ko'rsatkichlar chiqadi. Darslar, topshiriqlar, materiallar va topshiruvlar chap menyuda.</p>
+    </div>
+</section>
+
+<div class="grid stats compact-stats">
+    <div class="card">
+        <h3 class="stats-label">{{ teacher.user.full_name }}</h3>
+        <p>{{ teacher.position }}</p>
+    </div>
+    <div class="card">
+        <h3>{{ schedules|length }}</h3>
+        <p>Dars yuklamasi</p>
+    </div>
+    <div class="card">
+        <h3>{{ tasks|length }}</h3>
+        <p>Mustaqil ishlar</p>
+    </div>
+    <div class="card">
+        <h3>{{ pending_submissions }}</h3>
+        <p>Kutilayotgan baholash</p>
+    </div>
 </div>
-<div class="card">
-    <h3>Mening jadvalim</h3>
-    <table>
-        <tr><th>Guruh</th><th>Fan</th><th>Kun</th><th>Vaqt</th><th>Xona</th></tr>
-        {% for s in schedules %}
-        <tr><td>{{ s.group.name }}</td><td>{{ s.subject.name }}</td><td>{{ s.day_of_week }}</td><td>{{ s.lesson_time }}</td><td>{{ s.room }}</td></tr>
-        {% endfor %}
-    </table>
+
+<div class="portal-panel">
+    <div class="section-title">Ishchi bo'limlar</div>
+    <div class="quick-links quick-links-grid">
+        <a href="{{ url_for('teacher_schedule') }}">Dars jadvalim</a>
+        <a href="{{ url_for('teacher_tasks') }}">Mustaqil ishlar reyestri</a>
+        <a href="{{ url_for('teacher_submissions') }}">Student topshiruvlari</a>
+        <a href="{{ url_for('teacher_materials') }}">Elektron materiallar</a>
+    </div>
 </div>
+
 {% endblock %}

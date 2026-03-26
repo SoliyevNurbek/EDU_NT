@@ -1,0 +1,39 @@
+{% extends 'app_base.html' %}
+{% block title %}Material yuklash{% endblock %}
+{% block content %}
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Dars materiali yuklash</h2>
+            <p>HEMIS uslubida dars fayllarini fan bo'yicha joylashtiring.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <form method="post" enctype="multipart/form-data" class="stack-form">
+            <label>Material nomi</label>
+            <input type="text" name="title" placeholder="1-mavzu prezentatsiyasi" required>
+
+            <label>Mavzu papkasi</label>
+            <input type="text" name="topic" placeholder="1-mavzu yoki Algoritmlar" required>
+
+            <label>Fan</label>
+            <select name="subject_id" required>
+                {% for subject in subjects %}
+                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Izoh</label>
+            <input type="text" name="description" placeholder="Qisqa tavsif yoki ko'rsatma">
+
+            <label>Fayl</label>
+            <input type="file" name="material_file" required>
+
+            <button class="btn" type="submit">Materialni yuklash</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

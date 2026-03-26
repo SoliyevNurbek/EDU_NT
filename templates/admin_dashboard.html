@@ -1,20 +1,43 @@
-{% extends 'base.html' %}
+{% extends 'app_base.html' %}
 {% block title %}Admin panel{% endblock %}
+{% block content_title %}Administrator paneli{% endblock %}
 {% block content %}
-<h2>Administrator paneli</h2>
-<div class="grid stats">
-    <div class="card"><h3>{{ users|length }}</h3><p>Foydalanuvchilar</p></div>
-    <div class="card"><h3>{{ students|length }}</h3><p>Talabalar</p></div>
-    <div class="card"><h3>{{ teachers|length }}</h3><p>O'qituvchilar</p></div>
-    <div class="card"><h3>{{ subjects|length }}</h3><p>Fanlar</p></div>
+
+<section class="portal-hero">
+    <div>
+        <span class="eyebrow">Academic Management</span>
+        <h1>Administrator dashboard</h1>
+        <p>Asosiy nazorat ko'rsatkichlari shu sahifada. Batafsil bo'limlar chap menyu orqali ochiladi.</p>
+    </div>
+</section>
+
+<div class="grid stats compact-stats">
+    <div class="card">
+        <h3>{{ users|length }}</h3>
+        <p>Foydalanuvchilar</p>
+    </div>
+    <div class="card">
+        <h3>{{ students|length }}</h3>
+        <p>Talabalar</p>
+    </div>
+    <div class="card">
+        <h3>{{ teachers|length }}</h3>
+        <p>O'qituvchilar</p>
+    </div>
+    <div class="card">
+        <h3>{{ schedules|length }}</h3>
+        <p>Jadval yozuvlari</p>
+    </div>
 </div>
-<div class="card">
-    <h3>Oxirgi foydalanuvchilar</h3>
-    <table>
-        <tr><th>ID</th><th>F.I.Sh</th><th>Login</th><th>Rol</th><th>Email</th></tr>
-        {% for u in users %}
-        <tr><td>{{ u.id }}</td><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role.name }}</td><td>{{ u.email }}</td></tr>
-        {% endfor %}
-    </table>
+
+<div class="portal-panel">
+    <div class="section-title">Tezkor boshqaruv</div>
+    <div class="quick-links quick-links-grid">
+        <a href="{{ url_for('admin_users') }}">Foydalanuvchilar reyestri</a>
+        <a href="{{ url_for('admin_schedules') }}">Dars jadvali nazorati</a>
+        <a href="{{ url_for('add_student') }}">Yangi talaba qo'shish</a>
+        <a href="{{ url_for('reports') }}">Statistik hisobotlar</a>
+    </div>
 </div>
+
 {% endblock %}

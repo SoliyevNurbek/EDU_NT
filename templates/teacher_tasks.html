@@ -1,0 +1,26 @@
+{% extends 'app_base.html' %}
+{% block title %}Mustaqil ishlar{% endblock %}
+{% block content_title %}Mustaqil ishlar reyestri{% endblock %}
+{% block content %}
+<div class="portal-panel">
+    <div class="section-title">Topshiriqlar</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Topshiriq</th><th>Fan</th><th>Guruh</th><th>Deadline</th><th>Maks. ball</th></tr>
+            </thead>
+            <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td><strong>{{ task.title }}</strong></td>
+                <td>{{ task.subject.name }}</td>
+                <td><span class="badge badge-blue">{{ task.group.name }}</span></td>
+                <td class="cell-muted">{{ task.deadline }}</td>
+                <td class="cell-muted">{{ task.max_score }}%</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

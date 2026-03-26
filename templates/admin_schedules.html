@@ -1,0 +1,27 @@
+{% extends 'app_base.html' %}
+{% block title %}Dars jadvali{% endblock %}
+{% block content_title %}Dars jadvali nazorati{% endblock %}
+{% block content %}
+<div class="portal-panel">
+    <div class="section-title">Akademik jadval</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Guruh</th><th>Fan</th><th>O'qituvchi</th><th>Kun</th><th>Vaqt</th><th>Xona</th></tr>
+            </thead>
+            <tbody>
+            {% for item in schedules %}
+            <tr>
+                <td><span class="badge badge-blue">{{ item.group.name }}</span></td>
+                <td>{{ item.subject.name }}</td>
+                <td>{{ item.teacher.user.full_name }}</td>
+                <td class="cell-muted">{{ item.day_of_week }}</td>
+                <td class="cell-muted">{{ item.lesson_time }}</td>
+                <td class="cell-muted">{{ item.room }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

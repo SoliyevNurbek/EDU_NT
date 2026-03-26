@@ -1,26 +1,48 @@
-{% extends 'base.html' %}
+{% extends 'app_base.html' %}
 {% block title %}Talaba qo'shish{% endblock %}
 {% block content %}
-<div class="form-card">
-    <h2>Yangi talaba qo'shish</h2>
-    <form method="post">
-        <label>F.I.Sh</label>
-        <input type="text" name="full_name" required>
-        <label>Username</label>
-        <input type="text" name="username" required>
-        <label>Email</label>
-        <input type="email" name="email" required>
-        <label>Parol</label>
-        <input type="password" name="password" required>
-        <label>Guruh</label>
-        <select name="group_id">{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select>
-        <label>Qabul yili</label>
-        <input type="number" name="enrollment_year" value="2026" required>
-        <label>Ta'lim shakli</label>
-        <input type="text" name="education_form" value="kunduzgi" required>
-        <label>Ta'lim tili</label>
-        <input type="text" name="education_language" value="o'zbek" required>
-        <button class="btn" type="submit">Saqlash</button>
-    </form>
-</div>
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Yangi talaba qo'shish</h2>
+            <p>Tizimga yangi talaba profilini to'liq ma'lumotlari bilan kiriting.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card form-card-wide">
+        <form method="post" class="stack-form">
+            <label>F.I.Sh</label>
+            <input type="text" name="full_name" placeholder="To'liq ism sharif" required>
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="foydalanuvchi_nomi" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="email@example.com" required>
+
+            <label>Parol</label>
+            <input type="password" name="password" placeholder="Parol kiriting" required>
+
+            <label>Guruh</label>
+            <select name="group_id" required>
+                {% for g in groups %}
+                <option value="{{ g.id }}">{{ g.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Qabul yili</label>
+            <input type="number" name="enrollment_year" value="2026" required>
+
+            <label>Ta'lim shakli</label>
+            <input type="text" name="education_form" value="kunduzgi" required>
+
+            <label>Ta'lim tili</label>
+            <input type="text" name="education_language" value="o'zbek" required>
+
+            <button class="btn" type="submit">Saqlash</button>
+        </form>
+    </div>
+</section>
+
 {% endblock %}

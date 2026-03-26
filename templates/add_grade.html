@@ -1,30 +1,56 @@
-{% extends 'base.html' %}
+{% extends 'app_base.html' %}
 {% block title %}Baho qo'shish{% endblock %}
 {% block content %}
-<div class="form-card">
-    <h2>Baho qo'shish</h2>
-    <form method="post">
-        <label>Talaba</label>
-        <select name="student_id" required>
-            {% for s in students %}<option value="{{ s.id }}">{{ s.user.full_name }} ({{ s.group.name }})</option>{% endfor %}
-        </select>
-        <label>Fan</label>
-        <select name="subject_id" required>
-            {% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
-        </select>
-        {% if not teacher %}
-        <label>O'qituvchi</label>
-        <select name="teacher_id" required>
-            {% for t in teachers %}<option value="{{ t.id }}">{{ t.user.full_name }}</option>{% endfor %}
-        </select>
-        {% endif %}
-        <label>Baho</label>
-        <input type="number" name="grade" min="2" max="5" required>
-        <label>Baho turi</label>
-        <select name="grade_type"><option>oraliq</option><option>yakuniy</option><option>imtihon</option></select>
-        <label>Sana</label>
-        <input type="date" name="grade_date" required>
-        <button class="btn" type="submit">Saqlash</button>
-    </form>
-</div>
+
+<section class="single-page single-page-form">
+    <div class="page-header centered-page-header">
+        <div>
+            <h2>Baho qo'shish</h2>
+            <p>Talaba uchun yangi baho yozuvini to'ldiring.</p>
+        </div>
+    </div>
+
+    <div class="form-card centered-form-card">
+        <form method="post" class="stack-form">
+            <label>Talaba</label>
+            <select name="student_id" required>
+                {% for s in students %}
+                <option value="{{ s.id }}">{{ s.user.full_name }} - {{ s.group.name }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Fan</label>
+            <select name="subject_id" required>
+                {% for s in subjects %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+
+            {% if not teacher %}
+            <label>O'qituvchi</label>
+            <select name="teacher_id" required>
+                {% for t in teachers %}
+                <option value="{{ t.id }}">{{ t.user.full_name }}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+
+            <label>Baho foizi (0-100)</label>
+            <input type="number" name="grade" min="0" max="100" placeholder="85" required>
+
+            <label>Baho turi</label>
+            <select name="grade_type" required>
+                <option value="oraliq">Oraliq</option>
+                <option value="yakuniy">Yakuniy</option>
+                <option value="imtihon">Imtihon</option>
+            </select>
+
+            <label>Sana</label>
+            <input type="date" name="grade_date" required>
+
+            <button class="btn" type="submit">Saqlash</button>
+        </form>
+    </div>
+</section>
+
 {% endblock %}

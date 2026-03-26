@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduMVP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="topbar {% block header_class %}{% endblock %}">
+    <div class="container nav">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-dot"></span>EduMVP
+        </a>
+        <nav>
+            <a href="{{ url_for('login') }}">Kirish</a>
+            <a href="{{ url_for('register') }}" class="nav-primary">Ro'yxatdan o'tish</a>
+        </nav>
+    </div>
+</header>
+<main class="container {% block guest_main_class %}{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="toast-stack" id="toast-stack">
+            {% for category, message in messages %}
+              <div class="alert toast {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach(function (toast, index) {
+        setTimeout(function () {
+            toast.classList.add('toast-hide');
+            setTimeout(function () {
+                toast.remove();
+            }, 300);
+        }, 3000 + (index * 120));
+    });
+});
+</script>
+</body>
+</html>

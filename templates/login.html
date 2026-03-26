@@ -1,19 +1,30 @@
-{% extends 'base.html' %}
-{% block title %}Kirish{% endblock %}
+{% extends 'auth_base.html' %}
+{% block title %}Kirish | EduMVP{% endblock %}
 {% block content %}
-<div class="form-card">
-    <h2>Tizimga kirish</h2>
-    <form method="post">
-        <label>Login</label>
-        <input type="text" name="username" required>
-        <label>Parol</label>
-        <input type="password" name="password" required>
-        <button class="btn" type="submit">Kirish</button>
-    </form>
-    <div class="hint">
-        <p><b>Admin:</b> admin / admin123</p>
-        <p><b>Teacher:</b> teacher1 / teacher123</p>
-        <p><b>Student:</b> student1 / student123</p>
+
+<section class="auth-shell auth-shell-compact">
+    <div class="auth-panel auth-panel-form">
+        <div class="form-head">
+            <span class="eyebrow">Kirish</span>
+            <h2>Akkauntingizga kiring</h2>
+            <p>Login va parolni kiriting.</p>
+        </div>
+
+        <form method="post" class="stack-form">
+            <label>Login</label>
+            <input type="text" name="username" placeholder="foydalanuvchi nomi" required autocomplete="username">
+
+            <label>Parol</label>
+            <input type="password" name="password" placeholder="Parolni kiriting" required autocomplete="current-password">
+
+            <button class="btn" type="submit">Kirish</button>
+        </form>
+
+        <div class="form-switch">
+            <span>Akkauntingiz yo'qmi?</span>
+            <a href="{{ url_for('register') }}">Ro'yxatdan o'ting</a>
+        </div>
     </div>
-</div>
+</section>
+
 {% endblock %}

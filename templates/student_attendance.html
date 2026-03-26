@@ -1,0 +1,29 @@
+{% extends 'app_base.html' %}
+{% block title %}Davomat{% endblock %}
+{% block content_title %}Davomat tarixi{% endblock %}
+{% block content %}
+<div class="portal-panel">
+    <div class="section-title">Davomat yozuvlari</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Fan</th><th>Sana</th><th>Holat</th></tr>
+            </thead>
+            <tbody>
+            {% for a in attendance %}
+            <tr>
+                <td>{{ a.schedule.subject.name }}</td>
+                <td class="cell-muted">{{ a.attend_date }}</td>
+                <td>
+                    {% if a.status == 'keldi' %}<span class="badge badge-green">{{ a.status }}</span>
+                    {% elif a.status == 'kelmadi' %}<span class="badge badge-red">{{ a.status }}</span>
+                    {% elif a.status == 'sababli' %}<span class="badge badge-amber">{{ a.status }}</span>
+                    {% else %}<span class="badge badge-blue">{{ a.status }}</span>{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

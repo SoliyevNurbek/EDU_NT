@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduMVP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-body {% block body_class %}{% endblock %}">
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <a href="{{ url_for('dashboard') }}" class="sidebar-brand">
+            <span class="brand-dot"></span>
+            <span>
+                <strong>EduMVP</strong>
+                <small>Academic Portal</small>
+            </span>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}is-active{% endif %}">Asosiy panel</a>
+            <a href="{{ url_for('profile') }}" class="{% if request.endpoint == 'profile' %}is-active{% endif %}">Profil</a>
+
+            {% if current_user.role.name == 'teacher' %}
+                <a href="{{ url_for('teacher_schedule') }}" class="{% if request.endpoint == 'teacher_schedule' %}is-active{% endif %}">Dars jadvali</a>
+                <a href="{{ url_for('teacher_tasks') }}" class="{% if request.endpoint == 'teacher_tasks' %}is-active{% endif %}">Mustaqil ishlar</a>
+                <a href="{{ url_for('teacher_submissions') }}" class="{% if request.endpoint == 'teacher_submissions' %}is-active{% endif %}">Topshiruvlar</a>
+                <a href="{{ url_for('teacher_materials') }}" class="{% if request.endpoint == 'teacher_materials' %}is-active{% endif %}">Materiallar</a>
+                <a href="{{ url_for('add_grade') }}" class="{% if request.endpoint == 'add_grade' %}is-active{% endif %}">Baho kiritish</a>
+                <a href="{{ url_for('add_attendance') }}" class="{% if request.endpoint == 'add_attendance' %}is-active{% endif %}">Davomat kiritish</a>
+                <a href="{{ url_for('add_task') }}" class="{% if request.endpoint == 'add_task' %}is-active{% endif %}">Yangi topshiriq</a>
+                <a href="{{ url_for('add_material') }}" class="{% if request.endpoint == 'add_material' %}is-active{% endif %}">Yangi material</a>
+            {% endif %}
+
+            {% if current_user.role.name == 'admin' %}
+                <a href="{{ url_for('admin_users') }}" class="{% if request.endpoint == 'admin_users' %}is-active{% endif %}">Foydalanuvchilar</a>
+                <a href="{{ url_for('admin_schedules') }}" class="{% if request.endpoint == 'admin_schedules' %}is-active{% endif %}">Dars jadvali</a>
+                <a href="{{ url_for('add_student') }}" class="{% if request.endpoint == 'add_student' %}is-active{% endif %}">Talaba qo'shish</a>
+                <a href="{{ url_for('add_schedule') }}" class="{% if request.endpoint == 'add_schedule' %}is-active{% endif %}">Jadval qo'shish</a>
+                <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}is-active{% endif %}">Hisobotlar</a>
+            {% endif %}
+
+            {% if current_user.role.name == 'student' %}
+                <a href="{{ url_for('student_grades') }}" class="{% if request.endpoint == 'student_grades' %}is-active{% endif %}">Reyting daftarchasi</a>
+                <a href="{{ url_for('student_tasks') }}" class="{% if request.endpoint == 'student_tasks' %}is-active{% endif %}">Mustaqil ishlar</a>
+                <a href="{{ url_for('student_materials') }}" class="{% if request.endpoint == 'student_materials' %}is-active{% endif %}">Materiallar</a>
+                <a href="{{ url_for('student_attendance') }}" class="{% if request.endpoint == 'student_attendance' %}is-active{% endif %}">Davomat</a>
+                <a href="{{ url_for('student_mb') }}" class="{% if request.endpoint == 'student_mb' %}is-active{% endif %}">MB foizlari</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="sidebar-logout">Chiqish</a>
+        </div>
+    </aside>
+
+    <div class="app-content">
+        <header class="content-topbar">
+            <div class="content-topbar-left">
+                <h1 class="content-heading">{% block content_title %}Boshqaruv paneli{% endblock %}</h1>
+            </div>
+            <div class="content-topbar-right">
+                <a href="{{ url_for('profile') }}" class="topbar-profile-link">
+                    <span class="profile-avatar">{{ current_user.full_name[:1]|upper }}</span>
+                    <span class="topbar-profile">
+                        <strong>{{ current_user.full_name }}</strong>
+                        <span>Profilni ko'rish va tahrirlash</span>
+                    </span>
+                </a>
+            </div>
+        </header>
+
+        <main class="content-main {% block main_class %}{% endblock %}">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="toast-stack" id="toast-stack">
+                    {% for category, message in messages %}
+                      <div class="alert toast {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach(function (toast, index) {
+        setTimeout(function () {
+            toast.classList.add('toast-hide');
+            setTimeout(function () {
+                toast.remove();
+            }, 300);
+        }, 3000 + (index * 120));
+    });
+});
+</script>
+</body>
+</html>

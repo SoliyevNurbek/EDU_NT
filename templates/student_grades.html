@@ -1,0 +1,31 @@
+{% extends 'app_base.html' %}
+{% block title %}Reyting daftarchasi{% endblock %}
+{% block content_title %}Reyting daftarchasi{% endblock %}
+{% block content %}
+<div class="portal-panel">
+    <div class="section-title">Fanlar bo'yicha baholar</div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Fan</th><th>Baho</th><th>Turi</th><th>Sana</th></tr>
+            </thead>
+            <tbody>
+            {% for g in grades %}
+            <tr>
+                <td>{{ g.subject.name }}</td>
+                <td>
+                    {% set score = g.grade|percent_score %}
+                    {% if score >= 90 %}<span class="badge badge-green">{{ score }}%</span>
+                    {% elif score >= 70 %}<span class="badge badge-blue">{{ score }}%</span>
+                    {% elif score >= 60 %}<span class="badge badge-amber">{{ score }}%</span>
+                    {% else %}<span class="badge badge-red">{{ score }}%</span>{% endif %}
+                </td>
+                <td>{{ g.grade_type }}</td>
+                <td class="cell-muted">{{ g.grade_date }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

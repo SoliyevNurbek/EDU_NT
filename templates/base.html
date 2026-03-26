@@ -4,39 +4,117 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}EduMVP{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-<header class="topbar">
-    <div class="container nav">
-        <a href="{{ url_for('home') }}" class="brand">EduMVP</a>
-        <nav>
-            {% if current_user.is_authenticated %}
-                <a href="{{ url_for('dashboard') }}">Dashboard</a>
-                {% if current_user.role.name in ['teacher','admin'] %}
-                    <a href="{{ url_for('add_grade') }}">Baho</a>
-                    <a href="{{ url_for('add_attendance') }}">Davomat</a>
-                {% endif %}
-                {% if current_user.role.name == 'admin' %}
-                    <a href="{{ url_for('add_student') }}">Talaba qo'shish</a>
-                    <a href="{{ url_for('reports') }}">Hisobot</a>
-                {% endif %}
-                <a href="{{ url_for('logout') }}">Chiqish</a>
-            {% else %}
-                <a href="{{ url_for('login') }}">Kirish</a>
+<body class="{% if current_user.is_authenticated %}app-body {% endif %}{% block body_class %}{% endblock %}">
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+    <aside class="app-sidebar">
+        <a href="{{ url_for('dashboard') }}" class="sidebar-brand">
+            <span class="brand-dot"></span>
+            <span>
+                <strong>EduMVP</strong>
+                <small>Academic Portal</small>
+            </span>
+        </a>
+
+        <div class="sidebar-user">
+            <span class="sidebar-role">{{ current_user.role.name }}</span>
+            <strong>{{ current_user.full_name }}</strong>
+            <small>{{ current_user.email }}</small>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">Asosiy panel</a>
+
+            {% if current_user.role.name == 'teacher' %}
+                <a href="{{ url_for('teacher_schedule') }}">Dars jadvali</a>
+                <a href="{{ url_for('teacher_tasks') }}">Mustaqil ishlar</a>
+                <a href="{{ url_for('teacher_submissions') }}">Topshiruvlar</a>
+                <a href="{{ url_for('teacher_materials') }}">Materiallar</a>
+                <a href="{{ url_for('add_grade') }}">Baho kiritish</a>
+                <a href="{{ url_for('add_attendance') }}">Davomat kiritish</a>
+                <a href="{{ url_for('add_task') }}">Yangi topshiriq</a>
+                <a href="{{ url_for('add_material') }}">Yangi material</a>
             {% endif %}
+
+            {% if current_user.role.name == 'admin' %}
+                <a href="{{ url_for('admin_users') }}">Foydalanuvchilar</a>
+                <a href="{{ url_for('admin_schedules') }}">Dars jadvali</a>
+                <a href="{{ url_for('add_student') }}">Talaba qo'shish</a>
+                <a href="{{ url_for('add_schedule') }}">Jadval qo'shish</a>
+                <a href="{{ url_for('reports') }}">Hisobotlar</a>
+            {% endif %}
+
+            {% if current_user.role.name == 'student' %}
+                <a href="{{ url_for('student_grades') }}">Reyting daftarchasi</a>
+                <a href="{{ url_for('student_tasks') }}">Mustaqil ishlar</a>
+                <a href="{{ url_for('student_materials') }}">Materiallar</a>
+                <a href="{{ url_for('student_attendance') }}">Davomat</a>
+                <a href="{{ url_for('student_mb') }}">MB foizlari</a>
+            {% endif %}
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="sidebar-logout">Chiqish</a>
+        </div>
+    </aside>
+
+    <div class="app-content">
+        <main class="content-main {% block main_class %}{% endblock %}">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="toast-stack" id="toast-stack">
+                    {% for category, message in messages %}
+                      <div class="alert toast {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+            {{ self.content() }}
+        </main>
+    </div>
+</div>
+{% else %}
+<header class="topbar {% block header_class %}{% endblock %}">
+    <div class="container nav">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-dot"></span>EduMVP
+        </a>
+        <nav>
+            <a href="{{ url_for('login') }}">Kirish</a>
+            <a href="{{ url_for('register') }}" class="nav-primary">Ro'yxatdan o'tish</a>
         </nav>
     </div>
 </header>
-<main class="container">
+<main class="container {% block guest_main_class %}{% endblock %}">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-        {% for category, message in messages %}
-          <div class="alert {{ category }}">{{ message }}</div>
-        {% endfor %}
+        <div class="toast-stack" id="toast-stack">
+            {% for category, message in messages %}
+              <div class="alert toast {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
       {% endif %}
     {% endwith %}
-    {% block content %}{% endblock %}
+    {{ self.content() }}
 </main>
+{% endif %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const toasts = document.querySelectorAll('.toast');
+    toasts.forEach(function (toast, index) {
+        setTimeout(function () {
+            toast.classList.add('toast-hide');
+            setTimeout(function () {
+                toast.remove();
+            }, 300);
+        }, 3000 + (index * 120));
+    });
+});
+</script>
+{% block content %}{% endblock %}
 </body>
 </html>
