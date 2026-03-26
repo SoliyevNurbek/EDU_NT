@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Admin panel{% endblock %}
+{% block content %}
+<h2>Administrator paneli</h2>
+<div class="grid stats">
+    <div class="card"><h3>{{ users|length }}</h3><p>Foydalanuvchilar</p></div>
+    <div class="card"><h3>{{ students|length }}</h3><p>Talabalar</p></div>
+    <div class="card"><h3>{{ teachers|length }}</h3><p>O'qituvchilar</p></div>
+    <div class="card"><h3>{{ subjects|length }}</h3><p>Fanlar</p></div>
+</div>
+<div class="card">
+    <h3>Oxirgi foydalanuvchilar</h3>
+    <table>
+        <tr><th>ID</th><th>F.I.Sh</th><th>Login</th><th>Rol</th><th>Email</th></tr>
+        {% for u in users %}
+        <tr><td>{{ u.id }}</td><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role.name }}</td><td>{{ u.email }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

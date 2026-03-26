@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Davomat qo'shish{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Davomat qo'shish</h2>
+    <form method="post">
+        <label>Talaba</label>
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.user.full_name }}</option>{% endfor %}
+        </select>
+        <label>Dars</label>
+        <select name="schedule_id" required>
+            {% for s in schedules %}<option value="{{ s.id }}">{{ s.group.name }} - {{ s.subject.name }} - {{ s.day_of_week }}</option>{% endfor %}
+        </select>
+        <label>Sana</label>
+        <input type="date" name="attend_date" required>
+        <label>Holat</label>
+        <select name="status"><option>keldi</option><option>kelmadi</option><option>sababli</option><option>kechikdi</option></select>
+        <button class="btn" type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}

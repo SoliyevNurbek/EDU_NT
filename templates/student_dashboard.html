@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Talaba paneli{% endblock %}
+{% block content %}
+<h2>Talaba paneli</h2>
+<div class="grid">
+    <div class="card"><h3>{{ student.user.full_name }}</h3><p>Guruh: {{ student.group.name }}</p></div>
+    <div class="card"><h3>{{ avg_grade }}</h3><p>O'rtacha baho</p></div>
+</div>
+<div class="card">
+    <h3>Baholar</h3>
+    <table>
+        <tr><th>Fan</th><th>Baho</th><th>Turi</th><th>Sana</th></tr>
+        {% for g in grades %}
+        <tr><td>{{ g.subject.name }}</td><td>{{ g.grade }}</td><td>{{ g.grade_type }}</td><td>{{ g.grade_date }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h3>Davomat</h3>
+    <table>
+        <tr><th>Fan</th><th>Sana</th><th>Holat</th></tr>
+        {% for a in attendance %}
+        <tr><td>{{ a.schedule.subject.name }}</td><td>{{ a.attend_date }}</td><td>{{ a.status }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="card">
+    <h3>Dars jadvali</h3>
+    <table>
+        <tr><th>Kun</th><th>Fan</th><th>Vaqt</th><th>Xona</th></tr>
+        {% for s in schedule %}
+        <tr><td>{{ s.day_of_week }}</td><td>{{ s.subject.name }}</td><td>{{ s.lesson_time }}</td><td>{{ s.room }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

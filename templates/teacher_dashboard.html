@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}O'qituvchi paneli{% endblock %}
+{% block content %}
+<h2>O'qituvchi paneli</h2>
+<div class="grid">
+    <div class="card"><h3>{{ teacher.user.full_name }}</h3><p>{{ teacher.position }}</p></div>
+    <div class="card"><h3>{{ schedules|length }}</h3><p>Biriktirilgan darslar</p></div>
+    <div class="card"><h3>{{ grades|length }}</h3><p>Kiritilgan baholar</p></div>
+</div>
+<div class="card">
+    <h3>Mening jadvalim</h3>
+    <table>
+        <tr><th>Guruh</th><th>Fan</th><th>Kun</th><th>Vaqt</th><th>Xona</th></tr>
+        {% for s in schedules %}
+        <tr><td>{{ s.group.name }}</td><td>{{ s.subject.name }}</td><td>{{ s.day_of_week }}</td><td>{{ s.lesson_time }}</td><td>{{ s.room }}</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

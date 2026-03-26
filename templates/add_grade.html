@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Baho qo'shish{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Baho qo'shish</h2>
+    <form method="post">
+        <label>Talaba</label>
+        <select name="student_id" required>
+            {% for s in students %}<option value="{{ s.id }}">{{ s.user.full_name }} ({{ s.group.name }})</option>{% endfor %}
+        </select>
+        <label>Fan</label>
+        <select name="subject_id" required>
+            {% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+        </select>
+        {% if not teacher %}
+        <label>O'qituvchi</label>
+        <select name="teacher_id" required>
+            {% for t in teachers %}<option value="{{ t.id }}">{{ t.user.full_name }}</option>{% endfor %}
+        </select>
+        {% endif %}
+        <label>Baho</label>
+        <input type="number" name="grade" min="2" max="5" required>
+        <label>Baho turi</label>
+        <select name="grade_type"><option>oraliq</option><option>yakuniy</option><option>imtihon</option></select>
+        <label>Sana</label>
+        <input type="date" name="grade_date" required>
+        <button class="btn" type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Kirish{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Tizimga kirish</h2>
+    <form method="post">
+        <label>Login</label>
+        <input type="text" name="username" required>
+        <label>Parol</label>
+        <input type="password" name="password" required>
+        <button class="btn" type="submit">Kirish</button>
+    </form>
+    <div class="hint">
+        <p><b>Admin:</b> admin / admin123</p>
+        <p><b>Teacher:</b> teacher1 / teacher123</p>
+        <p><b>Student:</b> student1 / student123</p>
+    </div>
+</div>
+{% endblock %}

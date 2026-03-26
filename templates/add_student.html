@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Talaba qo'shish{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Yangi talaba qo'shish</h2>
+    <form method="post">
+        <label>F.I.Sh</label>
+        <input type="text" name="full_name" required>
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Parol</label>
+        <input type="password" name="password" required>
+        <label>Guruh</label>
+        <select name="group_id">{% for g in groups %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select>
+        <label>Qabul yili</label>
+        <input type="number" name="enrollment_year" value="2026" required>
+        <label>Ta'lim shakli</label>
+        <input type="text" name="education_form" value="kunduzgi" required>
+        <label>Ta'lim tili</label>
+        <input type="text" name="education_language" value="o'zbek" required>
+        <button class="btn" type="submit">Saqlash</button>
+    </form>
+</div>
+{% endblock %}
